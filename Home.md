@@ -9,12 +9,12 @@ You can add it in the serverconfig under the right section (melee, projectile, a
 
 
 
-**2. Datapacks**
+[**2. Datapacks**](https://github.com/GeradesoLukas/weaponleveling/wiki/Datapacks)
 
 You want to adjust items per ID? This is the option for you. Every value can be individually adjusted per Item ID here.
 
 
 
-**3. NBT**
+[**3. NBT**](https://github.com/GeradesoLukas/weaponleveling/wiki/Item-NBT)
 
 The most powerful tool for adjusting items is this. You can change the values of each individual Item Stack by putting the correct values in the item's tag.
