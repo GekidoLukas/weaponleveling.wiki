@@ -22,5 +22,5 @@ This is an example containing every value:
 }
 ```
 
-**## # An explanation of every value**
+## **An explanation of every value**
 
