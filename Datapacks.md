@@ -21,3 +21,6 @@ This is an example containing every value:
   "armorMaxDamageReduction": 0.0
 }
 ```
+
+**## # An explanation of every value**
+
