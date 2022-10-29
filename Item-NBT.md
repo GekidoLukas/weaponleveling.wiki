@@ -1,7 +1,7 @@
 Weapons can be individually adjusted with item nbt as of Version 1.4
 
 
-**These Values will be prioritised over the datapack and config option**
+**These Values will be prioritised over the datapack and config option!**
 
 ## **Example**
 
