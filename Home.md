@@ -4,15 +4,12 @@ Welcome to the Weapon Leveling Wiki!
 There are 3 different ways a weapon can become levelable.
 
 **1. Configs**
-
 You can add it in the serverconfig under the right section (melee, projectile, and armor)
 
 
 **2. Datapacks**
-
 You want to adjust items per ID? This is the option for you. Every value can be individually adjusted per Item ID here.
 
 
 **3. NBT**
-
 The most powerful tool for adjusting items is this. You can change the values of each individual Item Stack by putting the correct values in the item's tag.
