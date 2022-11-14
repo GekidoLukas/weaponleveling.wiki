@@ -2,7 +2,7 @@ Weapons can be individually adjusted with datapacks as of Version 1.4
 
 You will have to name the directory in this way:
 
-`yourdatapack/data/**MODIDOFTHEITEM**/levelable_items/**ITEMID**.json`
+`yourdatapack/data/MODIDOFTHEITEM/levelable_items/ITEMID.json`
 
 
 **These Values will be prioritised over the config, but not the item nbt option!**
