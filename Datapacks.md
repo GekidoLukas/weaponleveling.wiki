@@ -13,6 +13,7 @@ This is an example containing every value:
 
 ```JSON
 {
+  "taglist": false,
   "disabled": false,
   "isMeleeWeapon": true,
   "isProjectileWeapon": true,
@@ -31,6 +32,10 @@ This is an example containing every value:
 ```
 
 ## **An explanation of every value**
+
+`taglist`
+will make the name be read as an item tag and apply the values to all items in a valid item tag with the same name.
+
 
 `disabled`
 will enable/disable the item's ability to be leveled, even if it is listed in the config/is default.
