@@ -83,9 +83,7 @@ will be used to determine the amount of armor toughness points an armor item get
 will be used to modify the damage of a weapon, that is like a bow (bow, crossbow etc.) to compensate for a bow's ability to change the damage depending on the motion.
 
 **REMOVED IN VERSION 2.2.0**
-
 ~~`armorMaxDamageReduction`~~
-
 ~~will be used to determine the maximum percentage that an armor will reduce.~~
 
 
