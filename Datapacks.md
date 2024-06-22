@@ -78,3 +78,24 @@ will be used to modify the damage of a weapon, that is like a bow (bow, crossbow
 
 `armorMaxDamageReduction`
 will be used to determine the maximum percentage that an armor will reduce.
+
+
+## **All Lists Available from 2.2.0 on**
+
+```
+Entities:
+* entities_animal.json
+* entities_monster.json
+* entities_mini_boss.json
+* entities_boss.json
+* entities_blacklist.json
+
+Items:
+* armor_items.json
+* melee_items.json
+* projectile_items.json
+* blacklist_items.json
+* non_vanish_items_blacklist.json
+* non_vanish_items_whitelist.json
+
+```
