@@ -73,29 +73,36 @@ will be used to determine how likely it is to get xp by critically hitting a mob
 `weaponDamagePerLevel`
 will be used to determine the amount of damage an item gets each level.
 
+`armorPerLevel`
+will be used to determine the amount of armor points an armor item gets each level.
+
+`toughnessPerLevel`
+will be used to determine the amount of armor toughness points an armor item gets each level.
+
 `bowlikeModifier`
 will be used to modify the damage of a weapon, that is like a bow (bow, crossbow etc.) to compensate for a bow's ability to change the damage depending on the motion.
 
-`armorMaxDamageReduction`
-will be used to determine the maximum percentage that an armor will reduce.
+**REMOVED IN VERSION 2.2.0**
+_`armorMaxDamageReduction`_
+_will be used to determine the maximum percentage that an armor will reduce._
 
 
 ## **All Lists Available from 2.2.0 on**
 
 ```
 Entities:
-* entities_animal.json
-* entities_monster.json
-* entities_mini_boss.json
-* entities_boss.json
-* entities_blacklist.json
+- entities_animal.json
+- entities_monster.json
+- entities_mini_boss.json
+- entities_boss.json
+- entities_blacklist.json
 
 Items:
-* armor_items.json
-* melee_items.json
-* projectile_items.json
-* blacklist_items.json
-* non_vanish_items_blacklist.json
-* non_vanish_items_whitelist.json
+- armor_items.json
+- melee_items.json
+- projectile_items.json
+- blacklist_items.json
+- non_vanish_items_blacklist.json
+- non_vanish_items_whitelist.json
 
 ```
