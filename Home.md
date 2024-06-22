@@ -26,25 +26,7 @@ You can also use tags in the configs to register multiple entities from a tag. (
 
 You want to adjust items per ID? This is the option for you. Every value can be individually adjusted per Item ID here.
 
-Additionally, from version 2.2.0 on you can use vanilla's tag lists for every list option in the game, which are the following:
-
-```
-Entities:
-* entities_animal.json
-* entities_monster.json
-* entities_mini_boss.json
-* entities_boss.json
-* entities_blacklist.json
-
-Items:
-* armor_items.json
-* melee_items.json
-* projectile_items.json
-* blacklist_items.json
-* non_vanish_items_blacklist.json
-* non_vanish_items_whitelist.json
-
-```
+Additionally, from version 2.2.0 on you can use vanilla's tag lists for every list option in the game. More Details on the Datapack Page
 
 [**3. NBT**](https://github.com/GeradesoLukas/weaponleveling/wiki/Item-NBT)
 
