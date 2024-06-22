@@ -8,12 +8,12 @@ There are 3 different ways a weapon can become levelable.
 <details><summary>
 This is for versions before 2.2.0
 </summary>
-```
+
 You can add it in the serverconfig under the right section (melee, projectile, and armor)
 
 You can also use tags in the configs to register multiple entities from a tag. (e.g. #forge:creepers)
 
-```
+
 </details>
 
 
