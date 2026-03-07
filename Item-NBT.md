@@ -1,64 +1,169 @@
-Weapons can be individually adjusted with item nbt as of Version 1.4
+# Item NBT
+
+Item NBT is the most direct and most powerful way to make items behave differently. It is be used to individually control an Item Stack. In cases where 2 Items share the same ID but you want to have them act differently, this is your only way.
+
+If the item is already registered via datapcks, it will use the datapack value otherwise it uses the fallback from the config.
+
+#### <font color="orange">NOTE</font> 
+In later Versions (1.21.1+) this system will be replaced in favor of Item Components. There will be a Migration guide when the time comes. However I am planning on adding an auto migration for Items, that already exist.
 
 
-**These Values will be prioritised over the datapack and config option!**
+### Container
+All Keys need to be put in the container `levelable`
 
-## **Example**
-
-This is an example give command, that uses every value.
-
+e.g.
+```JSON
+"levelable":{...}
 ```
-/give @s minecraft:iron_sword{levelable:{disabled:false, isMelee:true, isProjectile:false, isArmor:false, maxLevel:500, levelModifier:80, levelStartAmount:50, hitXPAmount:1, hitXPChance:20, critXPAmount:2, critXPChance:80, weaponDamagePerLevel:0.1d, armorPerLevel:0.1d, toughnessPerLevel:0.1d, bowlikeModifier: 0.25d}}
+
+If all required Keys are present and valid, the item is considered levelable. This also overrides the `blacklist_items` tag.
+
+## All Accepted Keys
+These feels overlap strongly with the datapack values since I want to have it easy for people to migrate from it to here. You may even input an entire JSON file's content (excluding the `item` value) into the `levelable` tag and it should work without any issues.
+
+---
+### `disabled`
+Can be used to disable individual Item Stacks. Works similar to the `blacklist_items` tag. Any Item having this set to true will have its leveling capabilities disabled. This will not delete any progress, the item already has though.
+
+Setting it to false will not "un-blacklist" items. For that you need to add all required Keys wit valid values.
+
+---
+### `attributes` [<font color="red">required</font>]
+Is an NBT Array carrying all attributes, that are leveled up.
+
+e.g.
+```JSON
+  "attributes": [{...}]
+```
+Each entry in the List can hold the follwing Values:
+- `attribute` The ID of the attribute (e.g. `minecraft:generic.attack_damage`) [<font color="red">required</font>]
+- `valuePerLevel` The amount added each Level (e.g. `0.1`)
+
+---
+### `leveling_types` [<font color="red">required</font>]
+Is a JSON Object carrying all leveling types. It can <font color="red">**NOT**</font> shortened to just `leveling_type`.
+
+e.g.
+```JSON
+  "leveling_types":[{"type":"weaponleveling:melee"}]
 ```
 
-## **An explanation of every value**
 
-`disabled`
-will enable/disable the item's ability to be leveled, even if it is listed in the config/is default.
+In Vanilla WeaponLeveling there are 4 Leveling Types:
+- `weaponleveling:melee` By doing Melee Attacks on an Enemy (e.g. Swords)
+- `weaponleveling:ranged` By doing Ranged Attacks on an Enemy (e.g. Bows)
+- `weaponleveling:worn` By wearing the item to level passively (e.g. Helmets)
+- `weaponleveling:empty` Cannot Level up on its own
 
-`isMelee`
-will enable/disable the item being used as a Melee Weapon.
 
-`isProjectile`
-will enable/disable the item being used as a Projectile Weapon.
+`weaponleveling:worn` also has to define the EquipmentSlot: 
+- `slots` is a JSON Array that carries the possible EquipmentSlots. They are lowercase Strings (`"head", "chest", "legs", "feet"`)
 
-`isArmor`
-will enable/disable the item being used as an Armor.
+e.g.
+```JSON
+"leveling_types" : [
+    {"type" : "weaponleveling:worn","slots": ["feet"]}
+]
+```
 
-`maxLevel`
-will change the Maximum Level an Item can reach.
 
-`levelModifier`
-will be used to determine how much item xp is needed to levelup.
+### New Types can be added via the [WeaponLeveling API](https://github.com/GekidoLukas/weaponleveling/wiki/Leveling-API)
 
-`levelStartAmount`
-will be used to determine the amount of xp an item needs on level 0 to levelup.
+---
+### `leveling_function`
+Is a JSON Object carrying the mathematical function used to calculate the XP needed to advance to the next level. It can hold the value `type` ID
 
-`hitXPAmount`
-will be used to determine the amount of xp an item gets when hitting a mob.
+e.g.
+```JSON
+    "leveling_function": {"type" : "weaponleveling:linear"}
+```
 
-`hitXPChance`
-will be used to determine how likely it is to get xp by hitting a mob.
+In Vanilla WeaponLeveling there are 3 Leveling Functions:
 
-`critXPAmount`
-will be used to determine the amount of xp an item gets when critically hitting a mob.
 
-`critXPChance`
-will be used to determine how likely it is to get xp by critically hitting a mob.
+### `weaponleveling:linear` 
+A [Linear Increase](https://en.wikipedia.org/wiki/Linear_function) in XP needed [<font color="green">**default**</font>]
 
-`weaponDamagePerLevel`
-will be used to determine the amount of damage an item gets each level.
+Allowed Value Modifiers:
+- `slope` Default: <font color="green">80</font>
 
-`armorPerLevel`
-will be used to determine the amount of armor points an armor item gets each level.
+### `weaponleveling:quadratic` 
+A [Quadratic Increase](https://en.wikipedia.org/wiki/Quadratic_function) in XP needed 
 
-`toughnessPerLevel`
-will be used to determine the amount of armor toughness points an armor item gets each level.
+Allowed Value Modifiers:
+- `coefficient` Default: <font color="green">0.4</font>
 
-`bowlikeModifier`
-will be used to modify the damage of a weapon, that is like a bow (bow, crossbow etc.) to compensate for a bow's ability to change the damage depending on the motion.
+### `weaponleveling:exponential` 
+An [Exponential Increase](https://en.wikipedia.org/wiki/Exponential_function) in XP needed 
 
-**REMOVED IN VERSION 2.2.0**
+Allowed Value Modifiers:
+- `coefficient` Default: <font color="green">0.4</font>
 
-~~`armorMaxDamageReduction`~~
-~~will be used to determine the maximum percentage that an armor will reduce.~~
+
+### New Functions can be added via the [WeaponLeveling API](https://github.com/GekidoLukas/weaponleveling/wiki/Leveling-API)
+---
+### `maxLevel`
+The Maximum Level an Item can reach.
+
+ ▶ Min Value = <font color="orange">0</font> 
+
+ ▶ Max Value = <font color="orange">10000000</font>
+
+
+---
+### `levelStartAmount`
+The XP Amount an Item needs to reach at level 0. Will be added to the amount that is used by the Leveling Function.
+
+ ▶ Min Value = <font color="orange">0</font> 
+
+ ▶ Max Value = <font color="orange">10000000</font>
+
+---
+### `hitXPAmount`
+The amount of XP that is added when hitting a Mob.
+
+ ▶ Min Value = <font color="orange">0</font> 
+
+ ▶ Max Value = <font color="orange">10000000</font>
+
+---
+### `hitXPChance`
+The Percentage of the Chance a hit actually adds the XP amount specified in `hitXPAmount`.
+
+
+ ▶ Min Value = <font color="orange">0</font> 
+
+ ▶ Max Value = <font color="orange">100</font>
+
+---
+### `armorXPRNGModifier`
+The Percentage of the Chance XP gets added passively to armor.
+
+
+ ▶ Min Value = <font color="orange">0</font> 
+
+ ▶ Max Value = <font color="orange">100</font>
+
+---
+
+### A **full** Example of Tridents
+```JSON
+"levelable":{
+  "attributes": [
+    {"attribute":"weaponleveling:ranged_damage"},
+    {"attribute":"minecraft:generic.attack_damage"}
+  ],
+  "leveling_types" : [
+    {"type":"weaponleveling:melee"},
+    {"type":"weaponleveling:ranged"}
+  ],
+  "leveling_function": {
+    "function" : "weaponleveling:linear"
+  },
+  "maxLevel": 500,
+  "levelStartAmount": 100,
+  "hit_xp_amount": 1,
+  "hit_xp_chance": 20,
+  "armorXPRNGModifier": 50
+}
+```
