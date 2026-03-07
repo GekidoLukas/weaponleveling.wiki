@@ -4,7 +4,8 @@ Datapacks are a very powerful way of changing individual Item's leveling or appl
 
 You are also able to change the amounts of XP individual mobs or mobs in Entity Type Tags can give you.
 
-#### <font color="orange">NOTE</font> 
+<font color="orange">**NOTE**</font> 
+
 If you make Modpacks it is recommended to use a mod like [Global Packs](https://www.curseforge.com/minecraft/mc-mods/globalpacks) or [Paxi](https://www.curseforge.com/minecraft/mc-mods/paxi-fabric) to apply your datapacks to all worlds.
 
 If you are new to Datapcks it is adviced to learn about them on the [Minecraft Wiki](https://minecraft.wiki/w/Data_pack)
