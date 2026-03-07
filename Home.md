@@ -20,7 +20,7 @@ For more info go [**here**](https://github.com/GekidoLukas/weaponleveling/wiki/D
 
 
 
-<font color="gree" bold=true>**If you wanna generate Levelable Item  Files go** </font>[**here**](https://gekidolukas.github.io/levelable_item.htmls)
+<font color="gree" bold=true>**If you wanna generate Levelable Item  Files go** </font>[**here**](https://gekidolukas.github.io/levelable_item.html)
 
 
 ## 3. Item NBT
