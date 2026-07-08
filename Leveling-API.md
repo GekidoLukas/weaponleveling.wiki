@@ -227,10 +227,11 @@ This Method returns the amount of XP an Item needs to level up to the next Level
 </p>
 
 ---
-### `void modifyAttributeModifier(Multimap<Attribute, AttributeModifier> multimap, Attribute attribute, double amount)`
+### `void modifyAttributeModifier(Multimap<Attribute, AttributeModifier> multimap, Attribute attribute, int level, LevelableAttribute levelableAttribute, EquipmentSlot equipmentSlot)`
 <p>
 This Method is a general helper to modify a Weapon's already existing Attribute Modifier.
 This is only in the API since some Addon Devs might need to use it in a different spot.
+It will respect the percent based leveling of a LevelableAttribute and it will apply the level to calculate the damage.
 
 Use at your own Risk.
 </p>
@@ -438,6 +439,8 @@ By default we have the following 4 Classes WeaponLeveling adds itself:
 - `MeleeType` Melee Attacks on an Enemy
 - `RangedType` Ranged Attacks on an Enemy
 - `WornType` Wearing the item to level passively
+- `PassiveHandType` Having the item in your offhand to level passively
+- `PassiveInventoryType` Having the item in your inventory (Not offhand or armor) to level passively
 
 Most don't carry any Data and are just glorified Booleans, however some like the WornType can carry the EquipmentSlot. This allows you to have the same LevelingType with extra conditions a datapack can specify.
 
