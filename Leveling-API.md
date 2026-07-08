@@ -250,6 +250,13 @@ WeaponLeveling itself uses this to calculate the Power Enchantments Damage Incre
 This Method checks whether an ItemStack is levelable or not
 </p>
 
+---
+### `boolean getLevelableItem(ItemStack stack)`
+<p>
+This method returns a LevelableItem either from NBT or from JSON. NBT has a higher priority.
+Can return null if nothing is found!
+</p>
+
 --- 
 ### `boolean isNBTLevelable(ItemStack stack)`
 <p>
@@ -282,6 +289,11 @@ This Method checks whether an ItemStack has a specific LevelingType (Including N
 It also has an extraCondition in case you want to check an advanced LevelingType has extra data.
 </p>
 
+---
+### `boolean calculateModifierAmount(double originalAmount, int level, LevelableAttribute levelableAttribute)`
+<p>
+This method calculates the amount an AttributeModifier's value changes for a level<br>
+</p>
 ---
 <br>
 
