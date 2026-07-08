@@ -44,6 +44,30 @@ e.g.
 Each entry in the List can hold the follwing Values:
 - `attribute` The ID of the attribute (e.g. `minecraft:generic.attack_damage`) [<font color="red">required</font>]
 - `valuePerLevel` The amount added each Level (e.g. `0.1`)
+- `isPercent` Decides if each level should add a `valuePerLevel` percentage of the original attribute value
+- `addIfNonExistent` A boolean to decide if an attribute has to be added to an item if it doen't exist yet
+- `slotForNonExistent`/`slotsForNonExistent` The slot(s) for an attribute if it does not exist yet on the item (requires addIfNonExistent to be true)
+<br>
+Slots in JSON:
+<br>
+<br>
+
+Slots Array
+```JSON
+   ...
+  "slotsForNonExistent": [
+    "head",
+    "mainhand"
+  ]
+   ...
+```
+
+Single Leveling Type
+```JSON
+   ...
+  "slotForNonExistent":"head"
+   ...
+```
 
 ---
 ### `leveling_types` [<font color="red">required</font>]
