@@ -433,7 +433,7 @@ Perfect, now datapacks and itemstacks can refer to the LevelingFunction called `
 LevelingTypes are ways for your item to know whether something happening in game should give it xp. They are deeply implemented in WeaponLeveling's Code which means if you want to implement your own, registering them will only be the start
 
 
-By default we have the following 4 Classes WeaponLeveling adds itself:
+By default we have the following 6 Classes WeaponLeveling adds itself:
 
 - `EmptyType` Nothing implemented in WeaponLeveling, so you have "static" Levelable Items
 - `MeleeType` Melee Attacks on an Enemy
