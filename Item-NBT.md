@@ -41,11 +41,25 @@ Each entry in the List can hold the follwing Values:
 
 ---
 ### `leveling_types` [<font color="red">required</font>]
-Is a JSON Object carrying all leveling types. It can <font color="red">**NOT**</font> shortened to just `leveling_type`.
+Is a JSON Object carrying all leveling types. It can also be shortened to just `leveling_type`. In which case it is just a JSON Object that can hold the value `type`
 
-e.g.
+Leveling Types Array
 ```JSON
-  "leveling_types":[{"type":"weaponleveling:melee"}]
+  "leveling_types": [
+    {
+      "type" : "weaponleveling:melee"
+    },
+    {
+      "type" : "weaponleveling:ranged"
+    }
+  ]
+```
+
+Single Leveling Type
+```JSON
+  "leveling_type": {
+      "type" : "weaponleveling:melee"
+    }
 ```
 
 
