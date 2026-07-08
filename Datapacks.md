@@ -68,10 +68,12 @@ Single Leveling Type
     }
 ```
 
-In Vanilla WeaponLeveling there are 4 Leveling Types:
+In Vanilla WeaponLeveling there are 6 Leveling Types:
 - `weaponleveling:melee` By doing Melee Attacks on an Enemy (e.g. Swords)
 - `weaponleveling:ranged` By doing Ranged Attacks on an Enemy (e.g. Bows)
 - `weaponleveling:worn` By wearing the item to level passively (e.g. Helmets)
+- `weaponleveling:passive_hand` By having the item in your offhand to level passively (e.g. Shields)
+- `weaponleveling:passive_inv` By having the item in your inventory (not armor or offhand) to level passively
 - `weaponleveling:empty` Cannot Level up on its own
 
 `weaponleveling:worn` also has to define the EquipmentSlot: 
