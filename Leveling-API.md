@@ -201,6 +201,24 @@ ItemReplaceBrokenEvent.REPLACE.register((((stack,broken) -> {
     broken.setCount(2);
 })));
 ```
+<br>
+
+
+### AfterLevelableLoadedEvent
+It's fired when all levelable items are registered via JSON. Can be used as an entry point to load your data, but you gotta fetch it first! It carries a copy of the entire registry.
+
+`AfterLevelableLoadedEvent.POST` Fires directly after all levelable items are loaded
+
+It has the following Parameters:
+- Map<ResourceLocation, LevelableItem> registryCopy
+
+
+```Java
+AfterLevelableLoadedEvent.POST.register(registryCopy -> {
+   MyMod.LOGGER.info("It happens after");
+});
+```
+<br>
 
 ## LevelingAPI Class
 WeaponLeveling has one Main Class from which you can use its Methods as an API called `LevelingAPI`. It is strongly recommended to **ONLY** use this one to manipulate Items, since using the mods' internal Classes can yield unexpected Results.
